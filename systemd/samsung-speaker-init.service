@@ -1,0 +1,11 @@
+[Unit]
+Description=Samsung 940XFG Speaker Initialization at Boot
+After=sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sudo /home/YOUR_USERNAME/scripts/samsung-940xfg-speaker-init.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

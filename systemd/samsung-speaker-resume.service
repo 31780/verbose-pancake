@@ -1,0 +1,10 @@
+[Unit]
+Description=Samsung 940XFG Speaker Re-initialization After Resume
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/YOUR_USERNAME/scripts/samsung-940xfg-speaker-init.sh
+
+[Install]
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
