@@ -47,8 +47,8 @@ sudo apt install alsa-tools
 
 ```bash
 cd ~
-git clone https://github.com/YOUR_USERNAME/samsung-galaxy-book3-pro-audio-fix.git
-cd samsung-galaxy-book3-pro-audio-fix
+git clone https://github.com/31780/verbose-pancake
+cd verbose-pancake
 ```
 
 2. **Make the installer executable and run it:**
