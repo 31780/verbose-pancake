@@ -4,8 +4,8 @@ After=sound.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/sudo /home/YOUR_USERNAME/scripts/samsung-940xfg-speaker-init.sh
+ExecStart=/home/YOUR_USERNAME/scripts/samsung-940xfg-speaker-init.sh
 RemainAfterExit=yes
 
 [Install]
-WantedBy=default.target
+WantedBy=multi-user.target

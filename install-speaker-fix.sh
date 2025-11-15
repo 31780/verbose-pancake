@@ -37,38 +37,22 @@ echo "📦 Installing speaker initialization script..."
 cp "$SCRIPT_DIR/scripts/samsung-940xfg-speaker-init.sh" "$HOME_DIR/scripts/"
 chmod +x "$HOME_DIR/scripts/samsung-940xfg-speaker-init.sh"
 
-# Create user systemd directory if it doesn't exist
-echo "📦 Setting up systemd services..."
-mkdir -p "$HOME_DIR/.config/systemd/user"
+# Install system services (both boot and resume run as root)
+echo "📦 Installing system services..."
 
-# Install user service (boot)
+# Install boot service
 echo "📦 Installing boot service..."
-sed "s|YOUR_USERNAME|$USERNAME|g" "$SCRIPT_DIR/systemd/samsung-speaker-init.service" > "$HOME_DIR/.config/systemd/user/samsung-speaker-init.service"
-systemctl --user daemon-reload
-systemctl --user enable samsung-speaker-init.service
-systemctl --user start samsung-speaker-init.service
+sudo sed "s|YOUR_USERNAME|$USERNAME|g" "$SCRIPT_DIR/systemd/samsung-speaker-init.service" | sudo tee /etc/systemd/system/samsung-speaker-init.service > /dev/null
 
-# Install system service (resume)
+# Install suspend/resume service
 echo "📦 Installing suspend/resume service..."
 sudo sed "s|YOUR_USERNAME|$USERNAME|g" "$SCRIPT_DIR/systemd/samsung-speaker-resume.service" | sudo tee /etc/systemd/system/samsung-speaker-resume.service > /dev/null
-sudo systemctl daemon-reload
-sudo systemctl enable samsung-speaker-resume.service
 
-# Configure sudo to allow running the script without password (optional but recommended)
-echo ""
-echo "📋 Sudo Configuration:"
-echo "For seamless operation, the speaker init script needs to run with root privileges."
-echo "You can either:"
-echo "  1. Enter your password each time at boot"
-echo "  2. Allow passwordless sudo for this specific script (recommended)"
-echo ""
-read -p "Configure passwordless sudo for the speaker script? [y/N] " -n 1 -r
-echo ""
-if [[ $REPLY =~ ^[Yy]$ ]]; then
-    echo "$USERNAME ALL=(ALL) NOPASSWD: $HOME_DIR/scripts/samsung-940xfg-speaker-init.sh" | sudo tee "/etc/sudoers.d/samsung-speaker-fix" > /dev/null
-    sudo chmod 0440 "/etc/sudoers.d/samsung-speaker-fix"
-    echo "✅ Passwordless sudo configured"
-fi
+# Enable and start services
+sudo systemctl daemon-reload
+sudo systemctl enable samsung-speaker-init.service
+sudo systemctl start samsung-speaker-init.service
+sudo systemctl enable samsung-speaker-resume.service
 
 echo ""
 echo "========================================="
@@ -80,9 +64,9 @@ echo "  • Work automatically at every boot"
 echo "  • Re-initialize after suspend/resume"
 echo ""
 echo "Commands:"
-echo "  • Check boot service:   systemctl --user status samsung-speaker-init.service"
+echo "  • Check boot service:   sudo systemctl status samsung-speaker-init.service"
 echo "  • Check resume service: sudo systemctl status samsung-speaker-resume.service"
 echo "  • Manual run:           sudo $HOME_DIR/scripts/samsung-940xfg-speaker-init.sh"
-echo "  • Disable boot service: systemctl --user disable samsung-speaker-init.service"
+echo "  • Disable boot service: sudo systemctl disable samsung-speaker-init.service"
 echo "  • Disable resume:       sudo systemctl disable samsung-speaker-resume.service"
 echo ""
